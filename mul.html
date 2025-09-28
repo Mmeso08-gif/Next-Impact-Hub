@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Multiplication Table</title>
+        <link rel="stylesheet" href="mul.css">
+        <meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <nav id="head-nav">
+            <div class="bar">
+                <div class="head">
+                    <img src="mathematics.png" class="icon">
+                    <p id="head">Next Impact</p>
+                    <a href="next-impact.html"><img src="home.png" class="icon" id="home"></a>
+            </div>
+            <div class="webinfo">
+                <a href="http://127.0.0.1:5501/next-impact/about.html" class="menu">About us</a>
+                <a  href="http://127.0.0.1:5500/contact.html" class="menu">Contact</a>
+                <!-- <a  href="http://127.0.0.1:5501/next-impact/login.html" class="menu" target="_parent">Sign Up</a> -->
+                <a href="sign-up.html" target="_parent" class="menu">Log in</a>
+                <a href="http://127.0.0.1:5501/next-impact/calculator.html"><img src="calculator.png" class="icon" id="cal"></a>
+                
+
+            </div>
+        </nav>
+        <div class="page">
+            <nav id="side-nav">
+                <ul>
+                    <a href="http://127.0.0.1:5501/next-impact/class.html"><li>Learn with joy</li></a>
+                    <a href="http://127.0.0.1:5501/next-impact/mul.html"><li class="check">Multiplication Table</li></a>
+                    <a href="http://127.0.0.1:5501/next-impact/grade1.html"><li>Grade 1</li></a>
+                    <li>Grade 2</li>
+                    <li>Grade 3</li>
+                    <li>Grade 4</li>
+                    <li>Grade 5</li>
+                    <li>Grade 6</li>
+                    <li>Practice Test & Answers</li>
+                    <li>Games</li>
+                </ul>
+            </nav>
+            <div class="main">
+                <h2>Multiplication Table</h2><br>
+                <p id="table"></p>
+            </div>
+        </div>
+        <footer>
+            <div class="foot">
+                <p><a href="http://127.0.0.1:5501/next-impact/about.html">About us</a></p>
+                <p><a href="http://127.0.0.1:5500/contact.html" target="_parent">Contact</a></p>
+                <p><a href="">Terms of service</a></p>
+            </div>
+            <div class="social">
+                <a href=""><img src="facebook.png" class="item"></a>
+                <a href=""><img src="linkedin-logo.png" class="item"></a>
+                <a href=""><img src="twitter.png" class="item"></a>
+                <a href=""><img src="instagram.png" class="item"></a>
+            </div>
+        </footer>
+        <script>
+            let text = "";
+            let head="";
+            // const output= document.getElementById("table");
+            for(let n = 2; n<=12; n++){
+                text += `<div> <h3>${n} Times Table</h3>` + "<br>";
+            for (let i = 1; i < 13; i++) {
+                let result= n * i;
+                text += n + " x "+ i + "= " + result + "<br>";
+                if (i ===12){
+                    text += "<br>" + "<br>" +"</div>";
+                }
+            }
+
+            document.getElementById("table").innerHTML = text;
+        }
+        </script>
+    </body>
+</html>

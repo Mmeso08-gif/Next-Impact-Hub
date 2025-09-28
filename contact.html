@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <nav id="head-nav">
+        <div class="head">
+            <a href="http://127.0.0.1:5501/next-impact/next-impact.html"><img src="mathematics.png" id="icon"></a>
+            <a href="http://127.0.0.1:5501/next-impact/next-impact.html"><p id="head">Next Impact</p></a>
+        </div>
+        <div class="webinfo">
+            <a href="http://127.0.0.1:5501/next-impact/about.html" class="menu">About us</a>
+            <a  href="http://127.0.0.1:5500/contact.html" class="menu">Contact</a>
+            <a  href="sign-up.html" class="menu" target="_parent">Log in</a>
+        </div>
+    </nav>
+  <div class="container">
+    <div class="content">
+      <form id="signupForm" novalidate>
+        <h2>Contact Us</h2>
+
+        <div class="user_name">
+          <input type="text" id="your_name" name="your_name" placeholder="Your Name">
+        </div><br>
+
+        <div>
+          <input type="email" id="your_email" name="your_email" placeholder="Your Email">
+        </div><br>
+        <div><textarea id="user_text" rows="5" cols="50" ></textarea><br>
+        <span id="count">0</span></div>
+        <button type="button" onclick="validateForm()">SIGN UP</button>
+
+        <p id="result"></p>
+
+        <!-- <footer>
+          Have already an account? <a href="http://127.0.0.1:5501/next-impact/sign-up.html" target="_parent" id="login">Login here</a>
+        </footer> -->
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const message = document.getElementById("user_text");
+    const myCount = document.getElementById("count");
+    message.addEventListener('input', "countChar");
+    function countChar(){
+        const currentLength = message.value.length;
+        myCount.textContent = currentLength;
+    }
+    function validateForm() {
+      const name = document.getElementById("your_name").value.trim();
+      const email = document.getElementById("your_email").value.trim();
+    //   const classes = document.getElementById("your_class").value.trim();
+      const result = document.getElementById("result");
+
+      try {
+        // Validate Name
+        if (name === "") throw "Please enter your name";
+        if (name.length < 3) throw "Name must be at least 3 characters";
+        if (/\d/.test(name)) throw "Name must not include numbers";
+
+        // Validate Email
+        if (email === "") throw "Please enter the email";
+        if (!email.includes("@") || !email.includes(".")) throw "Invalid email format";
+        result.innerText="Form Submitted";
+      } catch (err) {
+        result.innerText = "❌ Error: " + err;
+      }
+    }
+  </script>
+</body>
+</html>

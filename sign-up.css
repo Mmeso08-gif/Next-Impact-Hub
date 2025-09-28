@@ -1,0 +1,75 @@
+*{
+    padding:0;
+    margin: 0;
+}
+body{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 20px;
+    color: black;
+    height: 140vh;
+    background-image:linear-gradient( to top right, beige, rgb(231, 50, 18));
+}
+.content{
+    display: flex;
+    justify-content: center;
+    background-color: white;
+    position:absolute;
+    height: 70vh;
+    width: 65vh;
+    border-radius: 10px;
+    /* padding: 5px; */
+}
+.container{
+    max-width: 400px;
+    width: 100%;
+    margin:auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+h2{
+    text-align: center;
+    margin-bottom: 20px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+input[type="text"], input[type="password"]{
+    padding: 15px;
+    margin: 10px;
+    border-radius:8px;
+    border: 1px solid grey;
+    width:80%;
+}
+/* #repeat_password{
+    margin-top: 10px;
+    margin-bottom: 10px;
+} */
+label{
+    font-size: 15px;
+    padding:10px;
+    margin-left:10px;
+    margin-top: 25px;
+}
+button{
+    width: 90%;
+    /* background-color:rgb(10, 151, 245); */
+    background-color: rgb(231, 50, 18);
+    margin-top: 30px;
+    padding:20px;
+    border-radius: 8px;
+    color: white;
+    margin-left: 10px;
+}
+footer{
+    margin-top: 50px;
+    text-align: center;
+    font-size: 15px;
+}
+a{
+    color: black;
+}
+#login{
+    font-weight: bold;
+}

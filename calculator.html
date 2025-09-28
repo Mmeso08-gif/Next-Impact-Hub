@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Simple Calculator</title>
+        <link rel="stylesheet" href="cal-impact.css">
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <h2>Simple Calculator</h2>
+        <div class="calculator">
+            <input id="display" readonly>
+            <div class="buttons">
+                <button onclick="appendButtons('7')">7</button>
+                <button onclick="appendButtons('8')">8</button>
+                <button onclick="appendButtons('9')">9</button>
+                <button onclick="deleteLast()" class="clear" id="del">DEL</button>
+                <button onclick="clearScreen()" class="clear">AC</button>
+                <button onclick="appendButtons('4')">4</button>
+                <button onclick="appendButtons('5')">5</button>
+                <button onclick="appendButtons('6')">6</button>
+                <button onclick="appendButtons('*')" class="operator">x</button>
+                <button onclick="appendButtons('/')" class="operator">/</button>
+                <button onclick="appendButtons('1')">1</button>
+                <button onclick="appendButtons('2')">2</button>
+                <button onclick="appendButtons('3')">3</button>
+                <button onclick="appendButtons('+')" class="operator">+</button>
+                <button onclick="appendButtons('-')" class="operator">-</button>
+                <button onclick="appendButtons('0')">0</button>
+                <button onclick="appendButtons('.')">.</button>
+                <button onclick="solve()">=</button>
+                <button onclick="appendButtons('(')" class="operator">(</button>
+                <button onclick="appendButtons(')')" class="operator">)</button>
+            </div>
+            
+        <script>
+          const display =document.getElementById("display");
+          
+          function appendButtons(input){
+            display.value += input;
+          }
+          function clearScreen(){
+            display.value = "";
+          }
+          function solve(){
+            try{
+              display.value = eval(display.value);
+            }catch(error){
+              display.value ="Error (Click AC to clear)";
+            }
+          }
+          function deleteLast(){
+            let currentValue = display.value;
+            if (currentValue.length > 0){
+              display.value = currentValue.slice(0, -1);
+            }
+          }
+          const del = document.getElementById("del"); 
+        </script>
+    </body>
+</html>
